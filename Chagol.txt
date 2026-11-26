@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ওয়ারিশ সনদপত্র যাচাই</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Bengali', Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #111;
+      padding: 15px;
+      line-height: 1.5;
+    }
+
+    .certificate-container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 25px 22px;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      color: #0b5394;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .header p {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #222;
+      margin: 1px 0;
+    }
+
+    .cert-title {
+      display: inline-block;
+      color: #1b5e20;
+      font-size: 20px;
+      font-weight: 700;
+      border-bottom: 2px solid #1b5e20;
+      margin-top: 8px;
+      padding-bottom: 1px;
+    }
+
+    /* Top Meta Bar */
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid #444;
+      border-bottom: 1px solid #444;
+      padding: 7px 4px;
+      margin: 12px 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cert-no-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .digit-boxes {
+      display: inline-flex;
+      flex-wrap: wrap;
+    }
+
+    .digit-boxes span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 24px;
+      border: 1px solid #555;
+      border-right: none;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .digit-boxes span:last-child {
+      border-right: 1px solid #555;
+    }
+
+    .intro-text {
+      font-size: 14.5px;
+      margin-bottom: 14px;
+      padding-left: 10px;
+    }
+
+    /* Info Grid */
+    .info-section {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 115px 15px 1fr;
+      margin-bottom: 6px;
+      align-items: start;
+    }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 115px 15px 1fr;
+      align-items: start;
+    }
+
+    .label {
+      font-weight: 600;
+    }
+
+    .bold-val {
+      font-weight: 700;
+    }
+
+    .body-note {
+      font-size: 14px;
+      margin: 10px 0 12px;
+    }
+
+    /* 20-Row Split Table */
+    .heirs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .heirs-table th,
+    .heirs-table td {
+      border: 1px solid #444;
+      padding: 4px 5px;
+      vertical-align: middle;
+    }
+
+    .heirs-table th {
+      background-color: #f3f4f6;
+      font-weight: 700;
+    }
+
+    .heirs-table td.name-col {
+      text-align: left;
+      padding-left: 8px;
+    }
+
+    .total-heirs {
+      text-align: right;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-top: 6px;
+      padding-right: 15px;
+    }
+
+    .closing-wish {
+      font-size: 14px;
+      margin: 10px 0 18px;
+    }
+
+    /* Footer */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 12px;
+      font-size: 13px;
+      padding-top: 8px;
+      border-top: 1px dashed #ccc;
+    }
+
+    .footer-item {
+      display: flex;
+      gap: 6px;
+    }
+
+    .print-bar {
+      max-width: 780px;
+      margin: 12px auto 0;
+      text-align: right;
+    }
+
+    .print-btn {
+      background: #0b5394;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background: #083d6e;
+    }
+
+    @media (max-width: 640px) {
+      .two-col-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .digit-boxes span {
+        width: 18px;
+        height: 22px;
+        font-size: 12px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .certificate-container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .print-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="certificate-container" id="cert-content">
+    <div class="header">
+      <h1 id="office-name">ছাগলনাইয়া পৌরসভা</h1>
+      <p id="office-address">ছাগলনাইয়া, ছাগলনাইয়া, ফেনী-৩৯১০</p>
+      <p id="office-contact">মোবাইলঃ ০০০০০০০০০০০, ই-মেইলঃ chhagalnaiyapourashava@gmail.com</p>
+      <p id="office-web">ওয়েব সাইট : https://chhagalnaiyapourashava.org/</p>
+      <div class="cert-title">ওয়ারিশ সনদপত্র যাচাই</div>
+    </div>
+
+    <div class="meta-bar">
+      <div class="cert-no-group">
+        <span>সনদ নং :</span>
+        <div class="digit-boxes" id="cert-digits"></div>
+      </div>
+      <div>তারিখঃ <span id="issue-date"></span></div>
+    </div>
+
+    <div class="intro-text">এই মর্মে প্রত্যয়ন পত্র প্রদান করা যাইতেছে যে,</div>
+
+    <div class="info-section">
+      <div class="info-row">
+        <span class="label">নাম</span>
+        <span>:</span>
+        <span class="bold-val" id="deceased-name"></span>
+      </div>
+
+      <div class="two-col-row">
+        <div class="sub-grid">
+          <span class="label">পিতা</span>
+          <span>:</span>
+          <span class="bold-val" id="father-name"></span>
+        </div>
+        <div class="sub-grid">
+          <span class="label">মাতা</span>
+          <span>:</span>
+          <span class="bold-val" id="mother-name"></span>
+        </div>
+      </div>
+
+      <div class="two-col-row">
+        <div class="sub-grid">
+          <span class="label">ন্যাশনাল আইডি</span>
+          <span>:</span>
+          <span id="nid-no"></span>
+        </div>
+        <div class="sub-grid">
+          <span class="label">মৃত্যু নিবন্ধন নং</span>
+          <span>:</span>
+          <span id="death-reg"></span>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <span class="label">স্থায়ী ঠিকানা</span>
+        <span>:</span>
+        <span id="perm-address"></span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">বর্তমান ঠিকানা</span>
+        <span>:</span>
+        <span id="pres-address"></span>
+      </div>
+    </div>
+
+    <p class="body-note">
+      অত্র পৌরসভার স্থায়ী অধিবাসী ছিলেন। মৃত্যুকালে তিনি নিম্নলিখিত ওয়ারিশগণকে রাখিয়া মৃত্যু বরণ করেন।
+    </p>
+
+    <table class="heirs-table">
+      <thead>
+        <tr>
+          <th style="width: 6%;">ক্রঃ নং</th>
+          <th style="width: 24%;">নাম</th>
+          <th style="width: 9%;">সম্পর্ক</th>
+          <th style="width: 11%;">বয়স / জন্মতারিখ</th>
+          <th style="width: 6%;">ক্রঃ নং</th>
+          <th style="width: 24%;">নাম</th>
+          <th style="width: 9%;">সম্পর্ক</th>
+          <th style="width: 11%;">বয়স / জন্মতারিখ</th>
+        </tr>
+      </thead>
+      <tbody id="heirs-tbody"></tbody>
+    </table>
+
+    <div class="total-heirs">
+      উত্তরাধিকারীর সংখ্যা : <span id="total-count"></span> জন
+    </div>
+
+    <p class="closing-wish">
+      আমি মৃতের বিদেহী আত্মার মাগফেরাত এবং উত্তরাধিকারীগণের মঙ্গল কামনা করি।
+    </p>
+
+    <div class="footer-grid">
+      <div class="footer-item">
+        <span class="label">তদন্তকারীঃ</span>
+        <span id="investigator"></span>
+      </div>
+      <div class="footer-item">
+        <span class="label">আবেদনকারী :</span>
+        <span id="applicant"></span>
+      </div>
+      <div class="footer-item">
+        <span class="label">পিতা :</span>
+        <span id="applicant-father"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button>
+  </div>
+
+  <script>
+    const toBanglaDigits = (num) => {
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, d => bnDigits[d]);
+    };
+
+    // ডাটাবেস: প্রতিটি সনদ নম্বর দিয়ে আলাদা তথ্য সংরক্ষণ করুন
+    const certificatesDB = {
+      "26302150517000245": {
+        certNo: "২৬৩০২১৫০৫১৭০০০২৪৫",
+        date: "১৬-০৯-২০২৬",
+        name: "হাফেজ আহাম্মদ",
+        father: "মৃত, সোনা মিয়া",
+        mother: "মৃত, বদর বিয়া",
+        nid: "",
+        deathReg: "২১ নং",
+        permAddress: "গ্রাম/মহল্লা : বাঁশপাড়া, রোড/ব্লক/সেক্টর : মিয়াজান হাজী বাড়ী, পোষ্ট অফিস : ছাগলনাইয়া-৩৯১০, ওয়ার্ড নং : ০৬, উপজেলা : ছাগলনাইয়া, জেলা : ফেনী",
+        presAddress: "গ্রাম/মহল্লা : বাঁশপাড়া, রোড/ব্লক/সেক্টর : পোষ্ট অফিস : ছাগলনাইয়া-৩৯১০, ওয়ার্ড নং : ০৬, উপজেলা : ছাগলনাইয়া, জেলা : ফেনী",
+        investigator: "ডাঃ আবু তাহের, উপজেলা পঃ পঃ কর্মকর্তা, ছাগলনাইয়া",
+        applicant: "আবদুল কাদের দুলাল",
+        applicantFather: "মৃত, হাফেজ আহাম্মদ",
+        heirs: [
+          { name: "হাজেরা খাতুন", relation: "স্ত্রী", age: "মৃত, ১৭-০৬-২০২১" },
+          { name: "আবদুল কাদের দুলাল", relation: "ছেলে", age: "০৪-০৩-১৯৭৭" },
+          { name: "ফেরদৌস আরা", relation: "মেয়ে", age: "০১-০১-১৯৮৫" }
+        ]
+      }
+    };
+
+    // URL Path (/verify/warish_bn/26302150517000245/3021505/17) অথবা ?id= থেকে সনদ নম্বর বের করা
+    function extractCertId() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('id')) {
+        return urlParams.get('id');
+      }
+
+      // পাথের অংশগুলো আলাদা করা (ডাবল স্ল্যাশ থাকলেও পরিষ্কার করবে)
+      const segments = window.location.pathname.split('/').filter(Boolean);
+
+      // ১. সরাসরি ডাটাবেসে মিলে যায় এমন সেগমেন্ট খোঁজা
+      for (const seg of segments) {
+        if (certificatesDB[seg]) {
+          return seg;
+        }
+      }
+
+      // ২. 'warish_bn' এর ঠিক পরের সেগমেন্ট নেওয়া
+      const warishIndex = segments.indexOf('warish_bn');
+      if (warishIndex !== -1 && segments[warishIndex + 1]) {
+        return segments[warishIndex + 1];
+      }
+
+      // ডিফল্ট বা রুট লিংকে ঢুকলে প্রথম সনদটি দেখাবে
+      return segments.length === 0 ? "26302150517000245" : null;
+    }
+
+    const certId = extractCertId();
+    const data = certId ? certificatesDB[certId] : null;
+
+    if (data) {
+      const digitContainer = document.getElementById('cert-digits');
+      digitContainer.innerHTML = data.certNo
+        .split('')
+        .map(ch => `<span>${ch}</span>`)
+        .join('');
+
+      document.getElementById('issue-date').textContent = data.date;
+      document.getElementById('deceased-name').textContent = data.name;
+      document.getElementById('father-name').textContent = data.father;
+      document.getElementById('mother-name').textContent = data.mother;
+      document.getElementById('nid-no').textContent = data.nid;
+      document.getElementById('death-reg').textContent = data.deathReg;
+      document.getElementById('perm-address').textContent = data.permAddress;
+      document.getElementById('pres-address').textContent = data.presAddress;
+      document.getElementById('investigator').textContent = data.investigator;
+      document.getElementById('applicant').textContent = data.applicant;
+      document.getElementById('applicant-father').textContent = data.applicantFather;
+      document.getElementById('total-count').textContent = toBanglaDigits(data.heirs.length);
+
+      const tbody = document.getElementById('heirs-tbody');
+      let rowsHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const leftHeir = data.heirs[i] || { name: '', relation: '', age: '' };
+        const rightHeir = data.heirs[i + 10] || { name: '', relation: '', age: '' };
+
+        rowsHTML += `
+          <tr>
+            <td>${toBanglaDigits(i + 1)}</td>
+            <td class="name-col">${leftHeir.name}</td>
+            <td>${leftHeir.relation}</td>
+            <td>${leftHeir.age}</td>
+            <td>${toBanglaDigits(i + 11)}</td>
+            <td class="name-col">${rightHeir.name}</td>
+            <td>${rightHeir.relation}</td>
+            <td>${rightHeir.age}</td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = rowsHTML;
+    } else {
+      document.getElementById('cert-content').innerHTML =
+        '<h2 style="text-align:center; color:#b91c1c; padding:40px 0;">দুঃখিত! প্রদত্ত সনদ নম্বরটি খুঁজে পাওয়া যায়নি।</h2>';
+    }
+  </script>
+</body>
+</html>
